@@ -116,6 +116,11 @@ body:not(.night) .opening .end{filter:saturate(2.1) contrast(1.22)}
  #studyHead h2{font-size:16px}
  #studyRef{font-size:13px}
 }
+/* Printed Al-Baqarah opening, with the selectable Hafs layer above it. */
+body:not(.night) article.printBaqara:before{background-image:var(--printBaqara);filter:none}
+body:not(.night) .printBaqara :is(.paperField,.titlePaper){display:none}
+body:not(.night) .printBaqara .piece{-webkit-text-fill-color:transparent;color:transparent}
+body:not(.night) .printBaqara .end{opacity:0}
 </style>
 <nav id="readerBar" aria-label="أدوات القراءة">
 <div class="chapter"><i data-icon="down"></i><select id="surah" aria-label="السور"><option value="" selected hidden>السور</option></select><i data-icon="book"></i></div>
@@ -255,6 +260,19 @@ function render(p){
  const pageTwo=p===2
  if(pageTwo)body.style.fontSize=md?'22px':'33px'
  const printedLines=pageTwo&&!md?[8,6,5,8,7,7].flatMap((n,i)=>Array(n).fill(i+3)):null
+ // Segment edges in the 1298 x 1870 original, in reading order.
+ const printEdges=printedLines&&{
+  2:[908,392],3:[980,906,832,316],4:[980,848,777,312],
+  5:[982,392,312],6:[980,310],7:[980,558,488,310],8:[980,380,310]
+ }
+ if(printEdges){
+  const print=new Image()
+  print.onload=()=>{
+   body.style.setProperty('--printBaqara','url("'+print.src+'")')
+   body.classList.add('printBaqara')
+  }
+  print.src='frames/baqara-opening.jpg'
+ }
  let wordOffset=0
  for(const [key,raw,originalLines] of rows){
   const nums=printedLines?printedLines.slice(wordOffset,wordOffset+originalLines.length):originalLines
@@ -301,6 +319,15 @@ function render(p){
    const scale=total?Math.min(els[0].classList.contains('basmala')?1:pageTwo?1.08:1.43,(span-reserved)/total):1
    let offset=width-right+(right-x-total*scale-reserved)/2
    els.forEach((el,i)=>{
+    if(printEdges){
+     const edges=printEdges[line]
+     const w=(edges[i]-edges[i+1])/2
+     el.style.right=(width-edges[i]/2)+'px'
+     el.style.top=(284+(line-2)*65-34)+'px'
+     el.style.height='68px'
+     el.style.transform='scaleX('+(w/widths[i])+')'
+     return
+    }
     el.style.right=offset+'px'
     el.style.top=y+step*(line-(opening?1:0)-.5)+(opening||md?0:(8-line)*.65)-(opening?(md?20:34):27)+'px'
     el.style.transform=markers[i]?'none':'scaleX('+scale+')'

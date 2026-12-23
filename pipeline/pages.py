@@ -18,6 +18,7 @@ data = json.loads((private / "text.js").read_text(encoding="utf8")[11:])
 assert len(data["frames"]) == len(data["pages"]) == 604
 layout = {key:data[key] for key in ("frames","marginChanges","names")}
 (docs / "frames").mkdir(exist_ok=True)
+shutil.copyfile(private / "sheets/11.jpg", docs / "frames/baqara-opening.jpg")
 for page in range(1,605):
     frame = private / "frames" / f"{page}.webp"
     shutil.copyfile(frame, docs / "frames" / frame.name)
