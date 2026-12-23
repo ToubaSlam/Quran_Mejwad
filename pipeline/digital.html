@@ -74,7 +74,8 @@ body:not(.night) .madda_obligatory{color:#c62736}
 body:not(.night) .madda_necessary{color:#902434}
 body:not(.night) .madda_normal{color:#d97f30}
 body:not(.night) :is(.ghunnah,.ikhafa,.ikhafa_shafawi,.idgham_ghunnah,.idgham_shafawi,.iqlab){color:#305f45}
-body:not(.night) .qalaqah{color:#135d91}
+body:not(.night) .tafkhim_ra{color:#225979}
+body:not(.night) .qalaqah{color:#147fb3}
 body:not(.night) .opening .end{filter:saturate(2.1) contrast(1.22)}
 .basmala{font-size:32px;word-spacing:normal}
 /*MADINAH_ART*/
@@ -172,6 +173,51 @@ function text(el,raw){
  if(part.startsWith('<'))cls=part.match(/class=([a-z_]+)/)?.[1]||''
  else if(part)el.append(cls?node('span',part,cls):document.createTextNode(part))
  }
+}
+// Hafs in connected reading. Keep tanwin and madd on their own color layers.
+function printColors(raw){
+ const plain=raw.replace(/<[^>]+>/g,'')
+ const colors=[]
+ let rule=''
+ for(const part of raw.split(/(<[^>]+>)/)){
+  if(part.startsWith('<'))rule=part.match(/class=([a-z_]+)/)?.[1]||''
+  else for(let i=0;i<part.length;i++)colors.push(rule)
+ }
+ for(let i=0;i<plain.length;i++){
+  // In the printed key the tiny mim bears the green of iqlab.
+  if(colors[i]==='iqlab' && !/[ۭۢ]/.test(plain[i]))
+   colors[i]=plain[i]==='ن'?'slnt':''
+  if(colors[i]==='idgham_wo_ghunnah' && /[ٖٗٞ]/.test(plain[i+1]))colors[i]=''
+  if(plain[i]==='ر'){
+   const vowel=i+1+Number(plain[i+1]==='ّ')
+   const mark=plain[vowel]
+   // After kasra, only the emphatic-letter cases with fatha are marked.
+   // Leave both permissible readings of فِرْقٍ unmarked, as well as imala.
+   const heavy=/[ًٌَُٗٞ]/.test(mark) ||
+    (mark==='ۡ' && (/[َُٱ]/.test(plain[i-1]) || (plain[i-1]==='ِ' && /^[طصق]َ/.test(plain.slice(vowel+1)))))
+   if(heavy){
+    colors[i]='tafkhim_ra'
+    if(vowel===i+2)colors[i+1]='tafkhim_ra'
+    if(/[َُۡ]/.test(mark))colors[vowel]='tafkhim_ra'
+   }
+  }
+  if(/[نم]/.test(plain[i]) && plain[i+1]==='ّ' &&
+     ['ghunnah','idgham_ghunnah','idgham_shafawi'].includes(colors[i])){
+   colors[i+1]=colors[i]
+   if(/[َُِ]/.test(plain[i+2])&&!colors[i+2])colors[i+2]=colors[i]
+  }
+ }
+ let out='',active=''
+ for(let i=0;i<=plain.length;i++){
+  const next=colors[i]||''
+  if(active!==next){
+   if(active)out+=active==='end'?'</span>':'</tajweed>'
+   if(next)out+=next==='end'?'<span class=end>':'<tajweed class='+next+'>'
+   active=next
+  }
+  out+=plain[i]||''
+ }
+ return out
 }
 function render(p){
  const rows=data.pages[p-1], sheet=node('section'),body=node('article')
@@ -281,13 +327,13 @@ function render(p){
   if(v===1&&c!==1&&c!==9&&nums[0]>1){
    const bs=node('span','','basmala')
    if(pageTwo)bs.style.fontSize=md?'20px':'33px'
-   text(bs,data.pages[0][0][1].split('<span class=end>')[0])
+   text(bs,printColors(data.pages[0][0][1].split('<span class=end>')[0]))
    body.append(bs);add(nums[0]-1,bs)
   }
   const ayah=node('span','','ayah')
   ayah.dataset.key=key;ayah.tabIndex=0;ayah.setAttribute('role','button')
   let rule='',part,prev,idx=-1,word=false
-  for(const token of raw.split(/(<[^>]*>)/)){
+  for(const token of printColors(raw).split(/(<[^>]*>)/)){
    if(token.startsWith('<')){rule=token.match(/class=([a-z_]+)/)?.[1]||'';continue}
    for(const piece of token.split(/(\s+)/).filter(Boolean)){
     if(/^\s/.test(piece)){word=false;if(part)part.append(piece);else ayah.append(piece);continue}
