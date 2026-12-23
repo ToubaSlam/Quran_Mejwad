@@ -1,0 +1,10 @@
+{
+  "source": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed",
+  "sourceHash": "280608b003fac23a75ae3ea30f922c820acc30ed7bc67f583ad32acee7b0b6f3",
+  "storedHash": "c3d113ef1b9338205763b588922a7e9242ae70886d482d9cffa10313443b8d89",
+  "pages": 604,
+  "verses": 6236,
+  "unicodeSource": "https://api.quran.com/api/v4/quran/verses/qpc_hafs",
+  "unicodeHash": "d6464a967d5dc85c9b85444791911bcb2714d87a2137a0241299d0719ddbe36e",
+  "layout": "https://api.quran.com/api/v4/verses/by_juz/{juz}?words=true&per_page=1000&word_fields=code_v2,v2_page,page_number,line_number,text_qpc_hafs"
+}

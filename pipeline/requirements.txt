@@ -1,0 +1,6 @@
+PyMuPDF==1.27.2.3
+Pillow==12.3.0
+numpy==2.3.1
+opencv-python-headless==5.1.0.95
+fonttools==4.69.1
+brotli==1.2.1

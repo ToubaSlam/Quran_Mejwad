@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصحف التجويد</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#152c25;color:#faf4d7;font:17px system-ui}
+body,main{min-height:100dvh}main,nav,footer{display:flex;align-items:center;justify-content:center}
+nav,footer{gap:7px;flex-wrap:wrap;padding:8px;background:#19352d}
+nav{position:sticky;top:0;z-index:2}
+main{min-height:calc(100dvh - 58px);align-items:center}
+section{position:relative;width:min(100%,calc((100dvh - 62px)*.684));box-shadow:0 5px 20px #0005}
+.duo section{width:min(50%,calc((100dvh - 62px)*.694))}
+.duo section:first-child:after,.duo section:last-child:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#281b0a30,transparent 3%)}
+.duo section:last-child:after{transform:scaleX(-1)}
+img,svg{width:100%;display:block}svg{position:absolute;inset:0}
+g{fill:transparent;cursor:pointer}g:hover,g:focus-visible,g.active{fill:#80661730;stroke:#7a5929}
+button,select,input,a{background:#24463c;border:1px solid #ffffff36;border-radius:8px;font:inherit;color:inherit;padding:5px 10px;text-decoration:none;cursor:pointer}
+button:hover,a:hover{background:#396053}input{width:4em;text-align:center}select{max-width:24vw}
+footer{position:sticky;bottom:0;z-index:3}audio{height:36px;max-width:92vw}
+[hidden]{display:none!important}main.zoom{width:max(100%,1298px)}main.zoom section{width:min(100%,1298px)}
+@media(max-width:740px){nav{gap:4px;font-size:15px}button,select,input{padding:6px}section{width:100%}main{align-items:flex-start;min-height:0}#spread{display:none}}
+</style>
+<nav>
+<button id="prev" aria-label="السابق">→</button>
+<form><input type="number" min="1" max="604" aria-label="الصفحة" placeholder="ص"></form>
+<button id="next" aria-label="التالي">←</button>
+<select aria-label="الفهرس"><option value="">الفهرس</option><option value="1">الغلاف</option><option value="5">مفتاح الألوان</option><option value="8">مثال توضيحي</option><option value="9">معاني الكلمات</option><optgroup label="السور"></optgroup><option value="614">دعاء الختم</option><option value="616">فهرس السور</option><option value="618">فهرس الموضوعات</option><option value="667">المنهج</option><option value="678">أمثلة الأحكام</option><option value="685">الغلاف الأخير</option></select>
+<button id="spread">صفحة واحدة</button><button id="zoom">تكبير</button>
+<button id="full" aria-label="ملء الشاشة">⛶</button>
+</nav>
+<main></main>
+<footer hidden><strong></strong><button id="listen">استماع</button><a id="ex" target="_blank" rel="noopener">التفسير الميسر ↗</a><a id="tr" target="_blank" rel="noopener">الترجمة ↗</a><small>Quran.com</small><audio controls hidden></audio><small id="credit" hidden>العفاسي · EveryAyah</small><button id="close">×</button></footer>
+<script>
+const chapters=INDEX_DATA, maps=OVERLAYS, q=s=>document.querySelector(s), book=q('main'),audio=q('audio'),small=matchMedia('(max-width:740px)')
+let n=START_PAGE,spread=true,zoom=false,verse,first,last
+for(const [id,name] of chapters)q('optgroup').append(new Option(name+' · '+(id-9),id))
+function clearSelection(){
+ audio.pause();q('footer').hidden=audio.hidden=q('#credit').hidden=true
+ document.querySelectorAll('.active').forEach(g=>g.classList.remove('active'))
+}
+function show(id){
+ clearSelection()
+ n=Math.min(685,Math.max(1,id))
+ const duo=spread&&!small.matches&&!zoom&&n>1&&n<684
+ first=duo?n-n%2:n
+ last=first+Number(duo)
+ book.className=zoom?'zoom':duo?'duo':''
+ book.replaceChildren()
+ for(let i=first;i<=last;i++){
+ const section=document.createElement('section')
+ section.innerHTML='<img draggable="false" width="1298" style="height:auto" src="sheets/'+i+'.jpg" alt="'+(i>=10&&i<=613?'صفحة '+(i-9):'مصحف التجويد')+'">'+(maps[i]?'<svg viewBox="0 0 649 935">'+maps[i]+'</svg>':'')
+ section.onclick=e=>{const g=e.target.closest('g');if(g)pick(g);else if(duo){spread=false;show(i)}else clearSelection()}
+ book.append(section)
+ }
+ q('input').value=n>=10&&n<=613?n-9:''
+ q('#spread').textContent=spread?'صفحة واحدة':'صفحتان'
+ q('#zoom').textContent=zoom?'احتواء':'تكبير'
+ q('#prev').disabled=first===1;q('#next').disabled=last===685
+ scrollTo(0,0)
+}
+function turn(direction){show(direction>0?last+1:first-1)}
+q('#prev').onclick=()=>turn(-1)
+q('#next').onclick=()=>turn(1)
+q('form').onsubmit=e=>{e.preventDefault();if(q('input').value)show(+q('input').value+9);q('input').blur()}
+q('select').onchange=e=>{if(e.target.value)show(+e.target.value);e.target.value='';e.target.blur()}
+q('#spread').onclick=()=>{spread=!spread;zoom=false;show(n)}
+q('#zoom').onclick=()=>{zoom=!zoom;show(n)}
+q('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+small.onchange=()=>show(n)
+document.onkeydown=e=>{
+ if(e.target.matches('input,select,audio'))return
+ if(e.key==='ArrowLeft')turn(1)
+ if(e.key==='ArrowRight')turn(-1)
+ if(e.key==='Escape')clearSelection()
+ if(e.target.matches('g')&&['Enter',' '].includes(e.key)){e.preventDefault();pick(e.target)}
+}
+let start
+book.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+book.ontouchend=e=>{
+ if(!start||zoom||visualViewport.scale>1)return
+ const t=e.changedTouches[0],dx=t.clientX-start.clientX
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*2)turn(Math.sign(dx))
+}
+function pick(g){
+ clearSelection();verse=g.dataset.v;g.classList.add('active')
+ const [s,v]=verse.split(':')
+ q('strong').textContent=chapters[s-1][1]+' · '+v
+ q('#ex').href='https://quran.com/'+verse+'/tafsirs/ar-tafsir-muyassar'
+ q('#tr').href='https://quran.com/'+verse
+ q('footer').hidden=false
+ g.scrollIntoView({block:'center'})
+}
+q('#close').onclick=clearSelection
+q('#listen').onclick=()=>{
+ audio.src='https://everyayah.com/data/Alafasy_128kbps/'+verse.split(':').map(x=>x.padStart(3,'0')).join('')+'.mp3'
+ audio.hidden=q('#credit').hidden=false
+ audio.play().catch(()=>q('#credit').textContent='تعذر تشغيل التلاوة · EveryAyah')
+}
+show(n)
+</script></html>

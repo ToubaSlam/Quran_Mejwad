@@ -1,0 +1,43 @@
+body{--bar:#e8c781;--ink:#173c30;--hover:#fff6da80;--panel:#fff9e9;--line:#735b3038;--accent:#174c3a;--on:#fffbea}
+body.night{--bar:#202727;--ink:#f7edce;--hover:#ffffff19;--panel:#202727;--line:#ffffff32;--accent:#ebc479;--on:#142d24}
+#readerBar{position:relative;display:flex;align-items:center;flex-wrap:nowrap;gap:5px;justify-content:space-between;height:46px;padding:4px clamp(6px,2vw,30px);color:var(--ink);background:var(--bar);border:0;box-shadow:0 1px 4px #0003;z-index:4}
+#readerBar:after{content:'';position:absolute;bottom:0;right:0;width:var(--position,0);height:2px;background:var(--accent);opacity:.65}
+#readerBar :is(button,input,select),#restore,#prefs button{display:flex;align-items:center;justify-content:center;gap:7px;height:36px;min-width:36px;padding:0 7px;margin:0;border:0;border-radius:8px;color:var(--ink);background:transparent;font:500 15px system-ui;white-space:nowrap}
+#readerBar :is(button,input,select):hover,#prefs button:hover{background:var(--hover)}
+#readerBar :focus-visible,#prefs :focus-visible,#restore:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#readerBar svg,#prefs svg,#restore svg{width:19px;height:19px;display:block;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#readerBar .cluster,#zoomControls{display:flex;align-items:center;gap:2px}
+#readerBar .chapter{position:relative;min-width:0;flex:1;max-width:230px}
+#readerBar .chapter select{appearance:none;width:100%;max-width:100%;font-weight:650;font-size:16px;overflow:hidden;text-overflow:ellipsis;padding-inline:30px 22px}
+.chapter select option,#prefs option{background:var(--panel);color:var(--ink)}
+.chapter svg{position:absolute;pointer-events:none;left:4px;top:9px}
+#readerBar .chapter i:last-child svg{left:auto;right:4px}
+#marginNote{position:fixed;inset:52px 0 auto;margin:auto;width:min(90vw,380px);padding:15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;box-shadow:0 8px 24px #0003}
+#readerBar form{display:flex;align-items:center;gap:3px}
+#readerBar input{appearance:textfield;font:600 15px system-ui;width:45px;text-align:center;background:var(--hover);padding:0;height:30px}
+#readerBar input::-webkit-inner-spin-button{appearance:none}
+#readerBar .total{font:13px system-ui;opacity:.8}
+#readerBar #playChapter{border-radius:20px;background:var(--accent);color:var(--on);padding-inline:13px;height:33px}
+#readerBar #playChapter svg{width:14px;fill:currentColor}
+#readerBar #reset,#prefs #reset{font:600 13px system-ui;min-width:49px}
+#readerBar .divider{height:20px;border-inline-start:1px solid var(--line);margin-inline:6px}
+#prefs{position:fixed;inset:52px auto auto 10px;box-sizing:border-box;margin:0;padding:14px 17px 18px;width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 64px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 12px 35px #0004}
+#prefs label{display:block;font-size:14px;margin-top:11px}
+#prefs select{display:block;max-width:none;width:100%;font-size:15px;color:inherit;background:transparent;border:1px solid var(--line);padding:8px;margin-top:4px}
+#prefs .heading{display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+#prefs #zoomControls{justify-content:center;border-bottom:1px solid var(--line);padding-bottom:6px}
+#restore{position:fixed;left:8px;top:8px;z-index:5;background:var(--bar);box-shadow:0 2px 8px #0004;opacity:.8}
+#restore:hover{opacity:1}
+body.focus #readerBar,body.focus #marginNote{display:none}
+body.focus #viewer{display:flex;align-items:safe center}
+@media(max-width:760px){
+ #readerBar{gap:2px;padding-inline:5px}
+ #readerBar .total,#readerBar .divider,#readerBar .caption{display:none}
+ #readerBar #playChapter{padding:0;min-width:34px}
+ #readerBar .cluster{gap:0}
+ #readerBar .chapter select{font-size:14px;padding-inline:3px 16px}
+ #readerBar .chapter i:last-child{display:none}
+ #readerBar :is(button,input){min-width:33px;padding:0 4px}
+ #readerBar input{width:37px}
+}
+@media(max-width:360px){#readerBar :is(button,input){min-width:29px;width:29px}#readerBar input{font-size:13px;width:32px}}

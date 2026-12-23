@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصحف التجويد الرقمي</title>
+<style>
+@font-face{font-family:Hafs;src:local("KFGQPC_HAFS_Uthmanic_Script_H"),url(data:font/woff2;base64,HAFS_FONT)}
+*{box-sizing:border-box}body{margin:0;background:#142f28;color:#fef9db;font:17px system-ui}
+nav,footer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:#19372e;position:sticky;top:0;z-index:2}
+button,select,input,a{font:inherit;background:#24463c;color:inherit;border:1px solid #ffffff40;border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none}
+select{max-width:34vw}input{width:4em;text-align:center}
+main{display:flex;margin:auto;justify-content:center;align-items:flex-start}
+section{position:relative;width:100%;flex:none;aspect-ratio:649/935;overflow:hidden;background:#fef9de}
+
+article{position:absolute;top:0;left:0;width:649px;height:935px;transform-origin:top left;background-size:100% 100%;font:32px/54px Hafs;color:#433e2f;word-spacing:-1px}
+.piece{position:absolute;white-space:nowrap;transform-origin:right center;height:54px}
+.opening{font-size:37px;line-height:68px}
+.ayah{cursor:pointer}
+.ayah:hover .piece,.selected .piece,.ayah:focus-visible .piece{background:#baa54b33}
+#viewer{overflow:auto;overscroll-behavior:contain}
+#reset{direction:ltr;min-width:4em;font-variant-numeric:tabular-nums}
+.end{display:grid;place-items:center;width:36px;height:36px;padding-top:6px;font:19px/1 Arial,sans-serif;color:#433e2f;direction:ltr;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23534c37%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22rotate%280%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215.4%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2213.1%22%20stroke-width%3D%221%22%20fill%3D%22%23fef9de%22/%3E%3C/g%3E%3C/svg%3E")}
+.opening .end{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23534c37%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22rotate%280%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%2020%2020%29%22%3E%3Cpath%20d%3D%22M15%205Q18%204%2020%201Q22%204%2025%205%20M18.6%205.2L20%204L21.4%205.2%22%20/%3E%3C/g%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215.4%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2213.1%22%20stroke-width%3D%221%22%20fill%3D%22%239bb7b9%22/%3E%3C/g%3E%3C/svg%3E")}
+.end.triple{font-size:14px;padding-top:4px}
+.piece.marker{display:flex;height:54px;align-items:center;justify-content:center}
+.opening .marker{height:68px}
+@media(max-width:520px){nav button,nav select,nav input{padding:5px 6px}nav select{max-width:21vw}}
+.ham_wasl,.slnt,.laam_shamsiyah,.idgham_wo_ghunnah,.idgham_mutajanisayn,.idgham_mutaqaribayn{color:#898880}
+.madda_normal{color:#ac7b21}.madda_permissible{color:#cf6823}.madda_obligatory{color:#de4238}.madda_necessary{color:#a33c3a}
+.ghunnah,.ikhafa,.ikhafa_shafawi,.idgham_ghunnah,.idgham_shafawi,.iqlab{color:#387751}.qalaqah{color:#2778a9}
+aside{text-align:center;padding-top:9px}
+footer{bottom:0;top:auto}audio{width:230px;height:36px}
+[hidden]{display:none!important}button:disabled{opacity:.45}
+@media(max-width:900px){nav{font-size:15px;gap:4px}button,select,input{padding:6px}}
+article:before{content:"";position:absolute;inset:0;background:var(--frame) center/100% 100% no-repeat;pointer-events:none}
+body.night{background:#17191b;color:#fafafa}
+.night nav,.night footer{background:#202327}
+.night :is(button,select,input,a){background:#30343a}
+.night article{background:#1f2125;color:#fff}
+.night article:before{filter:invert(1) hue-rotate(180deg) saturate(.28) brightness(.92) contrast(.82)}
+.night .piece:not(.marker) span{color:inherit}
+.night .ayah:is(:hover,.selected,:focus-visible) .piece{background:transparent;color:#f6b546}
+.night .end{background:none;border:1.4px solid currentColor;border-radius:50%;color:inherit;width:29px;height:29px;position:relative}
+.night .marker{width:36px}
+.night .end:before,.night .end:after{content:"";position:absolute;left:50%;transform:translateX(-50%) rotate(45deg);top:-3px;width:5px;height:5px;border:1px solid currentColor;background:#202327}
+.night .end:after{top:auto;bottom:-3px}
+#theme{font-size:15px}
+@media(max-width:520px){nav{row-gap:6px}#theme{max-width:32vw}}
+#study{flex-basis:100%;max-width:800px;max-height:32dvh;overflow:auto;padding:12px 18px;border-top:1px solid #ffffff38}
+#passage{margin:8px auto 0;line-height:1.85;font-size:20px;white-space:pre-wrap;text-align:start}
+#passage[lang=en]{font:18px/1.65 Georgia,serif}
+#study select{max-width:100%}
+footer button[aria-pressed=true]{background:#fef9de;color:#19372e}
+#source{background:none;border:0;font-size:14px;padding:3px}
+#close{font-size:21px;line-height:1.25}
+@media(max-width:540px){footer{gap:5px;font-size:15px}#study{padding:8px}#passage{font-size:18px}}
+#reciter{max-width:min(85vw,310px);font-size:15px}
+#playChapter{font-size:15px}
+#credit{max-width:90vw;text-align:center}
+body:not(.night){background:#10251f}
+body:not(.night) nav{background:#dfbb70;color:#231c11;border-bottom:1px solid #a5813c;box-shadow:0 2px 8px #0002}
+body:not(.night) nav :is(button,select,input){background:#f3d693;border-color:#a17e3d;color:#211b10}
+body:not(.night) nav button:hover{background:#ffedbc}
+body:not(.night) nav #playChapter{background:#173d30;color:#fff8e6;border-color:#173d30}
+body:not(.night) article{color:#15120f}
+body:not(.night) article:not(.opening):before{filter:saturate(.86) contrast(1.14)}
+body:not(.night) .end{color:#191611}
+.titlePaper{position:absolute;inset:0;background:var(--frame) center/100% 100% no-repeat;filter:brightness(.77) contrast(2.7) saturate(.38);pointer-events:none}
+.titlePaper.legend{filter:none}
+.night .titlePaper{display:none}
+.paperEdge,.paperField{pointer-events:none;position:absolute;inset:0}
+.paperEdge{background:linear-gradient(105deg,#e4bd72,#efd398 55%,#e7c37e);mix-blend-mode:multiply;opacity:.88}
+.paperField{background:#fff}
+.night .paperEdge,.night .paperField{display:none}
+body:not(.night) .madda_obligatory{color:#c62736}
+body:not(.night) .madda_necessary{color:#902434}
+body:not(.night) .madda_normal{color:#d97f30}
+body:not(.night) :is(.ghunnah,.ikhafa,.ikhafa_shafawi,.idgham_ghunnah,.idgham_shafawi,.iqlab){color:#305f45}
+body:not(.night) .qalaqah{color:#135d91}
+body:not(.night) .opening .end{filter:saturate(2.1) contrast(1.22)}
+.basmala{font-size:32px;word-spacing:normal}
+/*MADINAH_ART*/
+#edition{max-width:min(47vw,235px);font-size:15px}
+.madinah{aspect-ratio:618/865;background:#b2d29c}
+.madinah article{width:618px;height:865px;font-size:29px;background:#b2d29c}
+.madinah article:before{background-size:618px 837px;background-position:top center}
+.madinah .opening{font-size:26px;line-height:40px}
+.madinah .opening .piece{height:40px}
+.madinah .opening .marker{width:26px}
+.madinah .opening .end{width:26px;height:26px;font-size:14px;padding-top:4px}
+.madinah .basmala{font-size:29px}
+.madinah .opening .basmala{font-size:24px}
+.mdHeader,.mdTitle,.mdNumber{position:absolute;text-align:center;font:26px/45px Hafs;color:#112215}
+.mdHeader{top:21px;left:75px;right:75px;display:flex;justify-content:space-between}
+.mdTitle{left:87px;width:444px;height:45px;background:var(--md3) center/contain no-repeat}
+.opening .mdTitle{width:130px;background:none;font-size:21px}
+.mdNumber{bottom:0;width:100%;font:19px/32px system-ui}
+.night .mdHeader,.night .mdNumber{color:white}
+.night .opening .mdTitle{color:white}
+.night .madinah article{background:#202327}
+/*HEADER_css*/
+#readingArea{display:flex;direction:rtl;justify-content:center}
+#readingArea.even{flex-direction:row-reverse}
+#viewer{min-width:0;flex:1}
+#readingArea #study{flex:0 0 clamp(320px,34vw,540px);max-height:none;background:var(--panel);color:var(--ink);padding:0 clamp(18px,2vw,36px) 24px;overscroll-behavior:contain;overflow-wrap:anywhere}
+#studyHead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--panel);padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+#studyHead h2{font:600 20px system-ui;margin:0}
+#studyRef{font-size:15px;opacity:.8}
+#studyHead button,#study select{background:transparent;color:inherit;border:1px solid var(--line)}
+#studyHead button{font-size:22px;padding:0;width:36px;height:36px}
+#study select{width:100%;padding:8px}
+#study option{background:var(--panel);color:var(--ink)}
+#study #passage{line-height:1.95}
+@media(max-width:759px){
+ #readingArea,#readingArea.even{display:block}
+ #readingArea #study{max-width:none;padding:0 16px 12px;max-height:32dvh}
+ #studyHead{padding:6px 0;margin-bottom:6px}
+ #studyHead h2{font-size:16px}
+ #studyRef{font-size:13px}
+}
+</style>
+<nav id="readerBar" aria-label="أدوات القراءة">
+<div class="chapter"><i data-icon="down"></i><select id="surah" aria-label="السور"><option value="" selected hidden>السور</option></select><i data-icon="book"></i></div>
+<div class="cluster"><button id="prev" title="الصفحة السابقة" data-icon="prev"></button><form><input aria-label="صفحة" type="number" min="1" max="604" required><span class="total">/ 604</span></form><button id="next" title="الصفحة التالية" data-icon="next"></button></div>
+<div class="cluster"><button id="playChapter" title="تشغيل السورة" data-icon="play"><span class="caption">استماع</span></button>
+<button id="notice" title="تنبيه عن مواضع الآيات" data-icon="info" popovertarget="marginNote" hidden></button>
+<span class="divider"></span><div id="wideZoom"><div id="zoomControls"><button id="plus" data-icon="plus" title="تكبير"></button><button id="reset" title="احتواء الصفحة">100%</button><button id="minus" data-icon="minus" title="تصغير"></button><button id="full" title="ملء الشاشة" data-icon="full"></button></div></div>
+<button id="focus" title="إخفاء شريط القراءة" data-icon="focus"></button>
+<button id="preferences" title="إعدادات القراءة" data-icon="prefs" popovertarget="prefs" aria-expanded="false"></button></div></nav>
+<button hidden id="restore" title="إظهار شريط القراءة" data-icon="restore"></button>
+<div id="prefs" popover role="dialog" aria-label="إعدادات القراءة">
+<div class="heading">إعدادات القراءة<button title="إغلاق" popovertarget="prefs" popovertargetaction="hide" data-icon="close"></button></div>
+<div id="smallZoom"></div>
+<label for="edition">طبعة المصحف</label><select id="edition" aria-label="طبعة المصحف"><option value="tajweed">مصحف التجويد</option><option value="madinah">طبعة المدينة بألوان التجويد</option></select>
+<label for="theme">نمط القراءة</label><select id="theme" aria-label="نمط القراءة"><option value="paper">ألوان التجويد</option><option value="night">ليلي</option></select>
+<label for="reciter">القارئ والمصحف</label><select id="reciter" aria-label="القارئ والمصحف">
+<option value="Alafasy_128kbps">مشاري العفاسي · مرتل</option>
+<option value="radio">المنشاوي · مصحف الإذاعة المصرية المرتل</option>
+<option value="Minshawy_Murattal_128kbps">المنشاوي · مرتل آية بآية</option>
+<option value="Husary_Muallim_128kbps">الحصري · المصحف المعلم</option>
+<option value="Husary_128kbps">الحصري · المصحف المرتل</option>
+</select>
+</div>
+<div id="marginNote" popover>الهامش من مصحف التجويد، وقد تختلف مواضع الآيات عن طبعة المدينة.</div>
+<div id="readingArea">
+<div id="viewer"><main></main></div>
+<aside id="study" aria-labelledby="studyTitle" hidden>
+<div id="studyHead"><div><h2 id="studyTitle"></h2><div id="studyRef"></div></div><button id="hideStudy" aria-label="إغلاق لوحة الدراسة">×</button></div>
+<select id="book" aria-label="كتاب الترجمة" dir="ltr"><option value="saheeh">Saheeh International</option><option value="haleem">M.A.S. Abdel Haleem</option><option value="pickthall">M. Pickthall</option></select>
+<small id="range"></small>
+<div id="passage" aria-live="polite"></div>
+</aside></div>
+<footer hidden><strong></strong><button id="listen">استماع</button><button id="ex" aria-controls="study">التفسير الميسر</button><button id="tr" aria-controls="study">الترجمة</button><a id="source" target="_blank" rel="noopener">Quran.com ↗</a><button id="close" aria-label="إغلاق">×</button>
+<audio hidden controls></audio><small hidden id="credit" role="status"></small></footer>
+<script src="text.js"></script>
+<script>
+const q=s=>document.querySelector(s),main=q('main'),audio=q('audio')
+/*HEADER_js*/
+let page=START_PAGE,first,last,verse,activeChapter
+const chapters=new Map()
+data.pages.forEach((rows,i)=>rows.forEach(([key])=>{if(key.endsWith(':1'))chapters.set(+key.split(':')[0],i+1)}))
+for(const [c] of chapters)q('select').append(new Option(c+' · '+data.names[c-1],c))
+function node(tag,value,cls){
+ const el=document.createElement(tag);el.textContent=value||'';el.className=cls||'';return el
+}
+function text(el,raw){
+ let cls=''
+ for(const part of raw.split(/(<[^>]*>)/)){
+ if(part.startsWith('<'))cls=part.match(/class=([a-z_]+)/)?.[1]||''
+ else if(part)el.append(cls?node('span',part,cls):document.createTextNode(part))
+ }
+}
+function render(p){
+ const rows=data.pages[p-1], sheet=node('section'),body=node('article')
+ const md=edition.value==='madinah',width=md?618:649
+ const cx=p===1?243:375
+ const [x,y,right,bottom]=md?(p<=2?[cx-145,282,cx+145,562]:[82,108,536,797]):data.frames[p-1]
+ const opening=p<=2,step=(bottom-y)/(opening?7:15)
+ const byLine=new Map()
+ function add(line,el){
+  el.dataset.line=line
+  if(!byLine.has(line))byLine.set(line,[])
+  byLine.get(line).push(el)
+  el.classList.add('piece')
+ }
+ body.style.setProperty('--frame','url("frames/'+p+'.webp")')
+ body.setAttribute('aria-label','صفحة '+p)
+ function titlePaper(l,t,r,b,legend=false){
+  const title=node('div','','titlePaper')
+  if(legend)title.classList.add('legend')
+  title.style.clipPath='inset('+t+'px '+(649-r)+'px '+(935-b)+'px '+l+'px round '+(legend?0:12)+'px)'
+  body.append(title)
+ }
+ if(md){
+  sheet.classList.add('madinah')
+  body.style.setProperty('--frame','var(--md'+(opening?p:0)+')')
+  const chapter=+rows[0][0].split(':')[0]
+  if(opening)body.classList.add('opening')
+  else{
+   const header=node('div','','mdHeader')
+   header.append(node('span',data.names[chapter-1]),node('span','حفص عن عاصم'))
+   body.append(header)
+  }
+  function banner(c,line){
+   const title=node('div',data.names[c-1],'mdTitle')
+   title.style.top=(opening?190:y+(line-.5)*step-22.5)+'px'
+   if(opening)title.style.left=cx-65+'px'
+   body.append(title)
+  }
+  if(opening)banner(p,1)
+  else{
+   for(const [key,,nums] of rows){
+    const [c,v]=key.split(':').map(Number)
+    const line=nums[0]-(c===9?1:2)
+    if(v===1&&line>0)banner(c,line)
+   }
+   if(rows.at(-1)[2].at(-1)===14)banner(+data.pages[p][0][0].split(':')[0],15)
+  }
+  body.append(node('div',p.toLocaleString('ar-EG'),'mdNumber'))
+ }else if(opening){
+  body.classList.add('opening')
+  const center=(x+right)/2
+  titlePaper(center-79,195,center+79,234)
+  const field=node('div','','paperField')
+  field.style.inset=y+'px '+(649-right)+'px '+(935-bottom)+'px '+x+'px'
+  body.append(field)
+ }
+ else{
+  const edge=node('div','','paperEdge')
+  edge.style.clipPath='polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+
+    x+'px '+y+'px,'+right+'px '+y+'px,'+right+'px '+bottom+'px,'+x+'px '+bottom+'px,'+x+'px '+y+'px)'
+  body.append(edge)
+  titlePaper(x+45,bottom,right-45,bottom+41,true)
+  const lines=new Set(rows.flatMap(row=>row[2]))
+  for(const [key,,nums] of rows){
+   if(key.endsWith(':1')&&key!=='9:1'&&nums[0]>1)lines.add(nums[0]-1)
+  }
+  for(let line=1;line<=15;line++){
+   if(lines.has(line))continue
+   const mid=y+(line-.5)*step+(8-line)*.45
+   const center=(x+right)/2
+   titlePaper(center-120,mid-26,center+120,mid+26)
+  }
+  for(let start=1;start<=15;start++){
+   if(!lines.has(start))continue
+   let end=start
+   while(lines.has(end+1))end++
+   const top=start===1?y:y+step*(start-1)+(9-start)*.45+.5
+   const base=end===15?bottom:y+step*end+(7-end)*.45-.5
+   const field=node('div','','paperField')
+   field.style.inset=top+'px '+(649-right)+'px '+(935-base)+'px '+x+'px'
+   body.append(field)
+   start=end
+  }
+ }
+ for(const [key,raw,nums] of rows){
+  const [c,v]=key.split(':').map(Number)
+  if(v===1&&c!==1&&c!==9&&nums[0]>1){
+   const bs=node('span','','basmala')
+   text(bs,data.pages[0][0][1].split('<span class=end>')[0])
+   body.append(bs);add(nums[0]-1,bs)
+  }
+  const ayah=node('span','','ayah')
+  ayah.dataset.key=key;ayah.tabIndex=0;ayah.setAttribute('role','button')
+  let rule='',part,prev,idx=-1,word=false
+  for(const token of raw.split(/(<[^>]*>)/)){
+   if(token.startsWith('<')){rule=token.match(/class=([a-z_]+)/)?.[1]||'';continue}
+   for(const piece of token.split(/(\s+)/).filter(Boolean)){
+    if(/^\s/.test(piece)){word=false;if(part)part.append(piece);else ayah.append(piece);continue}
+    if(!word){idx++;word=true}
+    if(rule==='end'){
+     const marker=node('span','','marker')
+     marker.append(node('span',piece,piece.length===3?'end triple':'end'))
+     ayah.append(marker);add(nums[idx],marker);continue
+    }
+    if(prev!==nums[idx]){
+     prev=nums[idx];part=node('span');ayah.append(part);add(prev,part)
+    }
+    part.append(rule?node('span',piece,rule):document.createTextNode(piece))
+   }
+  }
+  body.append(ayah,' ')
+  if(key==='1:1')ayah.querySelector('.piece').classList.add('basmala')
+ }
+ sheet.append(body);main.append(sheet)
+ function fit(){
+  if(!sheet.isConnected)return
+  const measured=[...byLine].map(([line,els])=>[line,els,els.map(e=>e.offsetWidth)])
+  for(const [line,els,widths] of measured){
+   const markers=els.map(e=>e.classList.contains('marker'))
+   const markerSize=md&&opening?26:36
+   const reserved=markers.filter(Boolean).length*markerSize
+   const total=widths.reduce((a,b)=>a+b,0)-reserved+5*(els.length-1)
+   const span=md&&opening?2*Math.sqrt(143**2-(Math.abs(line-5)*40+15)**2):right-x-18
+   const scale=total?Math.min(els[0].classList.contains('basmala')?1:1.43,(span-reserved)/total):1
+   let offset=width-right+(right-x-total*scale-reserved)/2
+   els.forEach((el,i)=>{
+    el.style.right=offset+'px'
+    el.style.top=y+step*(line-(opening?1:0)-.5)+(opening||md?0:(8-line)*.65)-(opening?(md?20:34):27)+'px'
+    el.style.transform=markers[i]?'none':'scaleX('+scale+')'
+    offset+=(markers[i]?markerSize:widths[i]*scale)+5*scale
+   })
+  }
+ }
+ sheet.fit=fit
+ document.fonts.ready.then(fit)
+ const resize=()=>body.style.transform='scale('+sheet.clientWidth/width+')'
+ const ro=new ResizeObserver(resize);ro.observe(sheet);sheet.stop=()=>ro.disconnect()
+}
+
+let request,studyMode
+function hideStudy(){
+ request?.abort()
+ studyMode=null
+ q('#study').hidden=true
+ if(request)requestAnimationFrame(layout)
+ for(const id of ['#ex','#tr'])q(id).setAttribute('aria-pressed','false')
+ q('#source').href='https://quran.com/'+verse
+}
+async function study(mode){
+ hideStudy()
+ studyMode=mode
+ request=new AbortController()
+ const {signal}=request
+ const tafsir=mode==='ex',book=tafsir?'muyassar':q('#book').value
+ const passage=q('#passage')
+ q('#book').hidden=tafsir
+ q('#'+mode).setAttribute('aria-pressed','true')
+ q('#source').href='https://quran.com/'+verse+(tafsir?'/tafsirs/ar-tafsir-muyassar':'')
+ q('#study').hidden=false
+ q('#studyTitle').textContent=q('#'+mode).textContent
+ q('#studyRef').textContent=q('footer strong').textContent
+ q('#study').scrollTop=0
+ layout()
+ q('#range').textContent=''
+ passage.lang='ar';passage.dir='rtl';passage.textContent='جارٍ التحميل…'
+ try{
+  const response=await fetch('/study?ayah='+verse+'&book='+book,{signal})
+  if(!response.ok)throw Error()
+  const result=await response.json()
+  if(signal.aborted)return
+  passage.lang=tafsir?'ar':'en';passage.dir=tafsir?'rtl':'ltr'
+  const parsed=new DOMParser().parseFromString(result.text,'text/html')
+  for(const sup of parsed.querySelectorAll('sup'))sup.replaceWith('['+sup.textContent+']')
+  for(const br of parsed.querySelectorAll('br'))br.replaceWith('\n')
+  passage.textContent=parsed.body.textContent
+  q('#range').textContent=result.keys.length>1?result.keys.join(' · '):''
+  q('#study').scrollTop=0
+ }catch{
+  if(!signal.aborted)passage.textContent='تعذّر تحميل النص. أعد المحاولة أو افتح المصدر على Quran.com.'
+ }
+}
+for(const id of ['ex','tr'])q('#'+id).onclick=()=>studyMode===id?hideStudy():study(id)
+q('#book').onchange=()=>study('tr')
+q('#hideStudy').onclick=hideStudy
+function clear(){
+ continuous=false
+ hideStudy()
+ audio.pause();q('footer').hidden=audio.hidden=q('#credit').hidden=true
+ q('.selected')?.classList.remove('selected')
+}
+function show(n,chapter){
+ const mode=studyMode
+ clear();for(const sheet of main.children)sheet.stop();main.replaceChildren()
+ if(Date.now()>data.expires){main.textContent='يلزم تحديث بيانات المصحف من المصدر';return}
+ page=Math.max(1,Math.min(604,n))
+ first=last=page
+ q('#readingArea').classList.toggle('even',page%2===0)
+ activeChapter=data.pages[page-1][0][0].split(':')[0]
+ refreshBar()
+ render(page)
+ q('#notice').hidden=edition.value==='madinah'||!data.marginChanges.includes(page)
+ q('input').value=page;q('#prev').disabled=first===1;q('#next').disabled=last===604
+ if(mode){
+  choose(chapter?q('[data-key="'+chapter+':1"]'):q('.ayah'))
+  study(mode)
+ }
+ layout();q('#viewer').scrollTo(0,0)
+}
+function choose(el){
+ q('#ex').hidden=q('#tr').hidden=false
+ const previous=studyMode
+ clear();verse=el.dataset.key;el.classList.add('selected')
+ const [c,v]=verse.split(':');activeChapter=c;refreshBar();q('strong').textContent=data.names[c-1]+' · '+v
+ q('#source').href='https://quran.com/'+verse
+ q('footer').hidden=false
+ if(previous)study(previous)
+}
+main.onclick=e=>{const el=e.target.closest('.ayah');if(el&&getSelection().isCollapsed)choose(el)}
+const radio=RADIO_URLS,reciter=q('#reciter')
+let continuous=false
+const versePages=new Map()
+data.pages.forEach((rows,i)=>rows.forEach(([k])=>versePages.set(k,i+1)))
+function setReciter(){
+ if(!q('footer').hidden&&!q('.selected'))clear()
+ continuous=false
+ audio.pause()
+ audio.removeAttribute('src')
+ audio.load()
+ audio.hidden=q('#credit').hidden=true
+ q('#listen').textContent=reciter.value==='radio'?'استماع للسورة كاملة':'استماع'
+ try{localStorage.setItem('mushaf.reciter',reciter.value)}catch{}
+}
+let preferred=paramsReciter()
+function paramsReciter(){
+ try{return new URLSearchParams(location.search).get('reciter')||localStorage.getItem('mushaf.reciter')}catch{return null}
+}
+if([...reciter.options].some(o=>o.value===preferred))reciter.value=preferred
+reciter.onchange=setReciter
+setReciter()
+function startPlayback(whole){
+ const [chapter]=verse.split(':')
+ const archive=reciter.value==='radio'
+ continuous=whole&&!archive
+ const path=verse.split(':').map(v=>v.padStart(3,'0')).join('')
+ audio.src=archive?radio[chapter]:'https://everyayah.com/data/'+reciter.value+'/'+path+'.mp3'
+ q('#credit').textContent=reciter.selectedOptions[0].textContent+' · '+(archive?'السورة كاملة من البداية · AlMinshawi.com':'EveryAyah')
+ if(archive){
+  q('.selected')?.classList.remove('selected')
+  q('strong').textContent=data.names[chapter-1]
+  hideStudy()
+  q('#ex').hidden=q('#tr').hidden=true
+  q('#source').href='https://quran.com/'+chapter
+ }
+ q('#credit').hidden=audio.hidden=false
+ audio.play().catch(err=>{
+  if(err.name!=='AbortError')q('#credit').textContent='تعذر تشغيل التلاوة. تحقق من الاتصال وأعد المحاولة.'
+ })
+}
+function playKey(key){
+ const dest=versePages.get(key)
+ if(!dest)return
+ if(page!==dest)show(dest)
+ const ayah=q('[data-key="'+key+'"]')
+ choose(ayah)
+ startPlayback(true)
+}
+q('#playChapter').onclick=()=>{
+ playKey(activeChapter+':1')
+}
+audio.onended=()=>{
+ if(!continuous)return
+ const [c,v]=verse.split(':')
+ playKey(c+':'+(+v+1))
+}
+q('#listen').onclick=()=>startPlayback(false)
+q('#close').onclick=clear
+q('#next').onclick=()=>show(last+1);q('#prev').onclick=()=>show(first-1)
+q('form').onsubmit=e=>{e.preventDefault();show(+q('input').value);q('input').blur()}
+q('#surah').onchange=e=>{const c=+e.target.value;if(!c)return;show(chapters.get(c),c);activeChapter=c;refreshBar();e.target.value='';e.target.blur();q('[data-key="'+c+':1"] .piece')?.scrollIntoView({block:'center'})}
+q('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+let zoom=100
+const viewer=q('#viewer')
+function layout(){
+ const available=Math.max(120,window.innerHeight-q('nav').offsetHeight-q('footer').offsetHeight)
+ const side=matchMedia('(min-width:760px)').matches
+ const panel=q('#study')
+ panel.style.height=side?available+'px':'auto'
+ const h=Math.max(120,available-(side?0:panel.offsetHeight))
+ viewer.style.height=h+'px'
+ if(!main.isConnected)return
+ main.style.width=Math.floor(Math.min(viewer.clientWidth,(h-1)*(edition.value==='madinah'?618/865:649/935))*zoom/100)+'px'
+ q('#reset').textContent=zoom+'%'
+ q('#minus').disabled=zoom===100
+ q('#plus').disabled=zoom===300
+}
+function size(delta){
+ const x=(viewer.clientWidth/2-viewer.scrollLeft)/main.clientWidth
+ const y=(viewer.scrollTop+viewer.clientHeight/2)/main.clientHeight
+ zoom=delta?Math.min(300,Math.max(100,zoom+delta)):100
+ layout()
+ viewer.scrollLeft=viewer.clientWidth/2-x*main.clientWidth
+ viewer.scrollTop=y*main.clientHeight-viewer.clientHeight/2
+}
+q('#plus').onclick=()=>size(10);q('#minus').onclick=()=>size(-10)
+q('#reset').onclick=()=>size(0)
+window.addEventListener('resize',layout)
+const bars=new ResizeObserver(layout)
+bars.observe(q('nav'));bars.observe(q('footer'))
+bars.observe(q('#study'))
+document.onkeydown=e=>{
+ if(q('#prefs').matches(':popover-open'))return
+ if(e.key==='Escape'&&document.body.classList.contains('focus')){toggleFocus(false);return}
+ if(e.target.matches('input,select,audio'))return
+ if(e.key==='ArrowLeft')show(last+1)
+ if(e.key==='ArrowRight')show(first-1)
+ if(e.key==='Escape')clear()
+ if(e.target.matches('.ayah')&&['Enter',' '].includes(e.key)){e.preventDefault();choose(e.target)}
+}
+const params=new URLSearchParams(location.search)
+const edition=q('#edition')
+try{edition.value=(params.get('edition')||localStorage.getItem('mushaf.edition'))==='madinah'?'madinah':'tajweed'}catch{}
+edition.onchange=()=>{
+ const selected=q('.selected')?.dataset.key
+ const url=new URL(location.href)
+ url.searchParams.set('edition',edition.value)
+ url.searchParams.set('page',page)
+ url.searchParams.delete('ayah')
+ history.replaceState(null,'',url)
+ try{localStorage.setItem('mushaf.edition',edition.value)}catch{}
+ main.firstElementChild?.stop()
+ main.replaceChildren()
+ render(page)
+ if(selected)q('[data-key="'+selected+'"]').classList.add('selected')
+ q('#notice').hidden=edition.value==='madinah'||!data.marginChanges.includes(page)
+ layout()
+ edition.blur()
+}
+if(params.has('review')&&window.parent!==window){
+ q('nav').hidden=true
+ window.addEventListener('message',event=>{
+  const n=event.data?.reviewPage
+  if(event.source===window.parent&&Number.isInteger(n)&&n>=1&&n<=604)show(n)
+ })
+}
+const theme=q('#theme')
+if(params.get('theme')==='night')theme.value='night'
+function appearance(){
+ document.body.classList.toggle('night',theme.value==='night')
+}
+theme.onchange=()=>{
+ const url=new URL(location.href)
+ url.searchParams.delete('font')
+ url.searchParams.set('theme',theme.value)
+ history.replaceState(null,'',url)
+ appearance()
+ theme.blur()
+}
+appearance()
+Promise.all([document.fonts.load('32px Hafs'),document.fonts.load('49px Opening')]).then(()=>{
+ const key=params.get('ayah')
+ const index=key?data.pages.findIndex(rows=>rows.some(row=>row[0]===key)):-1
+ const requested=Number(params.get('page'))
+ show(index>=0?index+1:Number.isInteger(requested)&&requested>=1&&requested<=604?requested:page)
+ if(index>=0)choose(q('[data-key="'+key+'"]'))
+ if(index>=0&&['ex','tr'].includes(params.get('study')))study(params.get('study'))
+})
+</script></html>

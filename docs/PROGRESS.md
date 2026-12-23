@@ -1,0 +1,8 @@
+﻿# Madinah Hafs reader with Tajweed artwork
+
+The reader uses the Madinah QCF v2 page and line metadata from Quran.com, QPC Hafs Unicode text, and the local KFGQPC_HAFS_Uthmanic_Script_H font (verified in Edge). The fallback is embedded Hafs v18. This is the Unicode presentation. The desktop publisher's separate handwritten word fonts are not reproduced. Page 3 agrees with the example in the local application manual at 2:12. The printed PDF contributes frames, margins, swatches and banners, with a warmer paper palette. Night mode remains independent.
+
+The new pagination moves 56 verses and 25 titles. The reader warns on all 36 affected margin pages. Margin artwork still follows the source PDF. Digital Tajweed annotations are derived from Quran.com and not verified stroke by stroke against the print.
+
+Run python pipeline/madinah.py to update word layout metadata and python pipeline/digital.py to refresh source texts. python pipeline/layout.py rebuilds the local presentation with existing data and triggers pipeline/madinah-frames.mjs. Retain private/sheets, private/frames, private/lines.json and private/frames.json from PDF processing. Run node tests/review-pages.mjs against localhost port 3048 for verse integrity and line bounds. The local compare.html shows the earlier pagination in the original layer. Do not apply printed marker anchors to the new layout.
+Edition selector added. Both presentations share Hafs text, layout, Tajweed classes and study controls. Set MADINAH_APP to the installation directory before running pipeline/reader_html.py if the installation moves. Both private HTML files bundle the local decorative images. Run node tests/editions.mjs to check the 114 headings, 6236 verses and reader state.

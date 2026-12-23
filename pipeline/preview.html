@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سورة الأعلى | مصحف التجويد</title>
+<style>
+body{margin:0;background:#eeeade;color:#183e34;font:18px system-ui}
+header,footer,nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+header{padding:14px}main{display:flex;max-width:1298px;margin:auto;box-shadow:0 6px 24px #33261322}
+section{position:relative;width:50%;scroll-margin-top:8px}img,svg{display:block;width:100%}svg{position:absolute;inset:0}
+g{fill:transparent;cursor:pointer}g:hover,g:focus-visible{fill:#42583822}g.active{fill:#93650033;stroke:#906b28;stroke-width:1}
+footer{position:sticky;bottom:0;background:#fffcf1;padding:12px 4px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #33261318}
+a,button{font:inherit;text-decoration:none;border:1px solid #c6ccba;border-radius:9px;padding:7px 12px;color:inherit;background:transparent;cursor:pointer}
+button{background:#183e34;color:white}small{font-size:14px}audio{height:38px;max-width:95vw}
+[hidden]{display:none}
+@media(max-width:850px){main{display:block}section{width:100%}footer{gap:6px}a,button{padding:6px 9px;font-size:16px}}
+</style>
+<header><strong>سورة الأعلى</strong><a href="#p591">٥٩١</a><a href="#p592">٥٩٢</a><small>اختر آية من سورة الأعلى</small></header>
+<main><!--pages--></main>
+<footer hidden>
+<strong id="label" aria-live="polite"></strong>
+<nav><button id="listen">استماع</button><a id="tafsir" target="_blank" rel="noopener">التفسير الميسر ↗</a><a id="translation" target="_blank" rel="noopener">الترجمة ↗</a></nav>
+<small>Quran.com</small>
+<audio hidden controls></audio><small id="credit" hidden>مشاري العفاسي · EveryAyah</small>
+</footer>
+<script>
+const get=s=>document.querySelector(s), audio=get('audio')
+let current
+function select(group){
+ const v=group.dataset.v
+ if(current!==v){audio.pause();audio.hidden=get('#credit').hidden=true}
+ current=v
+ document.querySelectorAll('g').forEach(g=>g.classList.toggle('active',group===g))
+ get('footer').hidden=false
+ get('#label').textContent='الأعلى · الآية '+v
+ get('#tafsir').href='https://quran.com/87:'+v+'/tafsirs/ar-tafsir-muyassar'
+ get('#translation').href='https://quran.com/87:'+v
+}
+document.querySelectorAll('g').forEach(g=>{
+ g.onclick=()=>select(g)
+ g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(g)}}
+})
+get('#listen').onclick=()=>{
+ audio.src='https://everyayah.com/data/Alafasy_128kbps/087'+current.padStart(3,'0')+'.mp3'
+ audio.hidden=get('#credit').hidden=false
+ get('#credit').textContent='مشاري العفاسي · EveryAyah'
+ audio.play().catch(()=>{get('#credit').textContent='تعذر تشغيل التلاوة · EveryAyah'})
+}
+</script></html>
