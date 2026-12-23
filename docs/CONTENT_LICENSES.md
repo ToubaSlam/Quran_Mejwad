@@ -13,4 +13,4 @@ Quran.com QPC Hafs Unicode, https://api.quran.com/api/v4/quran/verses/qpc_hafs, 
 Opening formula display font derived from the supplied PDF, printed page 2. Private use only, rights pending. Text remains from Quran.com.
 Private local preview only. The optional Madinah presentation uses the four Hafs PNG decorations supplied in the local Mushaf Publisher installation. Permission for redistribution pending. The combined colored reader is not an official release.
 
-The GitHub Pages edition uses live browser requests to Quran.com, Quran Foundation and EveryAyah. It ships numeric pagination counts and CSS frames. No scanned pages, embedded fonts or scripture datasets are included.
+The project owner confirmed public sharing permission for both editions on 2026-12-23. The Pages reader includes the rendered frames, margins, Madinah artwork and embedded Hafs font. Scripture and study content load from Quran.com. Audio streams from EveryAyah and AlMinshawi.com. The source PDF remains local. Earlier pending entries above reflect the initial inventory.
