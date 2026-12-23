@@ -251,10 +251,18 @@ function render(p){
    start=end
   }
  }
- for(const [key,raw,nums] of rows){
+ // Page 2 has different line endings in the rectangular and circular openings.
+ const pageTwo=p===2
+ if(pageTwo)body.style.fontSize=md?'22px':'33px'
+ const printedLines=pageTwo&&!md?[8,6,5,8,7,7].flatMap((n,i)=>Array(n).fill(i+3)):null
+ let wordOffset=0
+ for(const [key,raw,originalLines] of rows){
+  const nums=printedLines?printedLines.slice(wordOffset,wordOffset+originalLines.length):originalLines
+  wordOffset+=originalLines.length
   const [c,v]=key.split(':').map(Number)
   if(v===1&&c!==1&&c!==9&&nums[0]>1){
    const bs=node('span','','basmala')
+   if(pageTwo)bs.style.fontSize=md?'20px':'33px'
    text(bs,data.pages[0][0][1].split('<span class=end>')[0])
    body.append(bs);add(nums[0]-1,bs)
   }
@@ -290,7 +298,7 @@ function render(p){
    const reserved=markers.filter(Boolean).length*markerSize
    const total=widths.reduce((a,b)=>a+b,0)-reserved+5*(els.length-1)
    const span=md&&opening?2*Math.sqrt(143**2-(Math.abs(line-5)*40+15)**2):right-x-18
-   const scale=total?Math.min(els[0].classList.contains('basmala')?1:1.43,(span-reserved)/total):1
+   const scale=total?Math.min(els[0].classList.contains('basmala')?1:pageTwo?1.08:1.43,(span-reserved)/total):1
    let offset=width-right+(right-x-total*scale-reserved)/2
    els.forEach((el,i)=>{
     el.style.right=offset+'px'
