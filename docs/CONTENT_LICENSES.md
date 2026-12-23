@@ -12,3 +12,5 @@ Private playback only, permissions pending. Egyptian Radio Murattal by Muhammad 
 Quran.com QPC Hafs Unicode, https://api.quran.com/api/v4/quran/verses/qpc_hafs, private use pending release review. Hash in data.json.
 Opening formula display font derived from the supplied PDF, printed page 2. Private use only, rights pending. Text remains from Quran.com.
 Private local preview only. The optional Madinah presentation uses the four Hafs PNG decorations supplied in the local Mushaf Publisher installation. Permission for redistribution pending. The combined colored reader is not an official release.
+
+The GitHub Pages edition uses live browser requests to Quran.com, Quran Foundation and EveryAyah. It ships numeric pagination counts and CSS frames. No scanned pages, embedded fonts or scripture datasets are included.
